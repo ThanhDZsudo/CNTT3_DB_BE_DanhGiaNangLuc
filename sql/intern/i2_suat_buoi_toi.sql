@@ -1,11 +1,10 @@
 -- I2. Suất chiếu buổi tối còn ghế (xem đề). Viết MỘT câu SELECT bên dưới, kết thúc bằng dấu ;
 
-SELECT m.name AS movie_name, r.name AS room_name, s.start_time,
-       (r.total_seats - COALESCE(SUM(b.quantity), 0)) AS available_seats
+SELECT m.title AS title, r.name AS room_name, s.start_time, s.available_seats
 FROM showtimes s
-JOIN movies m ON s.movie_id = m.id
-JOIN rooms r ON s.room_id = r.id
-LEFT JOIN bookings b ON s.id = b.showtime_id AND b.status = 'CONFIRMED'
-WHERE s.start_time >= '2026-11-01 18:00:00' AND s.start_time <= '2026-11-30 23:59:59'
-GROUP BY m.name, r.name, s.start_time, r.total_seats
+JOIN movies m ON m.id = s.movie_id
+JOIN rooms r ON r.id = s.room_id
+WHERE CAST(s.start_time AS TIME) >= '18:00:00'
+  AND CAST(s.start_time AS TIME) <= '23:59:59'
+  AND s.available_seats >= 1
 ORDER BY s.start_time ASC, r.name ASC;
